@@ -11,11 +11,13 @@ from app.errors import ErrorCode
 class ImageType(str, Enum):
     USER_AVATAR = "user_avatar"
     USER_PROFILE_BACKGROUND = "user_profile_background"
+    CLAN_ICON = "clan_icon"
 
     def get_s3_folder(self) -> str:
         return {
             ImageType.USER_AVATAR: "avatars",
             ImageType.USER_PROFILE_BACKGROUND: "profile-backgrounds",
+            ImageType.CLAN_ICON: "clan-icons",
         }[self]
 
 

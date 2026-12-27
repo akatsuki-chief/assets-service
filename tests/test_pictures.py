@@ -11,6 +11,7 @@ from tests.conftest import Storage
 PICTURES = [
     ("/public/api/v1/avatars/1000", "avatars/1000.png"),
     ("/public/api/v1/profile-backgrounds/1000.gif", "profile-backgrounds/1000.gif"),
+    ("/public/api/v1/clan-icons/1000.png?v=1", "clan-icons/1000.png"),
 ]
 
 
@@ -74,6 +75,9 @@ def test_players_without_an_avatar_have_the_default_one(
     [
         "/public/api/v1/profile-backgrounds/1000.gif",
         "/public/api/v1/avatars/a%2Fb",
+        "/public/api/v1/clan-icons/1000.png",
+        "/public/api/v1/clan-icons/a.png",
+        "/public/api/v1/clan-icons/1000.gif",
     ],
 )
 def test_what_does_not_exist_is_not_found(
